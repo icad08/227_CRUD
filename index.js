@@ -1,7 +1,7 @@
 const express = require('express');
 let mysql = require('mysql2');
 const app = express();
-const PORT = 3303;
+const PORT = 3306;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -18,4 +18,15 @@ const db = mysql.createConnection({
     user: 'root',
     password: 'irsyadicad123',
     database: 'biodata'
+    port: 3306
 });
+
+db.connect((err) => {
+    if (err) {
+        console.error('Error connecting to the database:', err);
+        return;
+    }
+    console.log('Connected to the MySQL database.');
+});
+
+
