@@ -29,4 +29,13 @@ db.connect((err) => {
     console.log('Connected to the MySQL database.');
 });
 
-
+app.get('/api/mahasiswa', (req, res) => {
+    db.query('SELECT * FROM mahasiswa', (err, results) => {
+        if (err) {
+            console.error('Error connecting to the database:', err.stack);
+            res.status(500).send('Error fechting users');
+            return;
+}
+        res.json(results);
+    });
+});
