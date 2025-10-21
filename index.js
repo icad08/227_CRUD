@@ -17,7 +17,7 @@ const db = mysql.createConnection({
     host: 'localhost',
     user: 'root',
     password: 'irsyadicad123',
-    database: 'biodata'
+    database: 'biodata',
     port: 3306
 });
 
@@ -39,3 +39,24 @@ app.get('/api/mahasiswa', (req, res) => {
         res.json(results);
     });
 });
+
+app.post('/api/mahasiswa', (req, res) => {
+    const { nama, nim, kelas, prodi } = req.body;
+    
+    if (!nama || !nim || !kelas || !prodi) {
+        return res.status(400).send('All fields wajib diisi');
+    }
+
+    db.query('INSERT INTO mahasiswa (nama, nim, kelas, prodi) VALUES (?, ?, ?, ?)', 
+    [nama, nim, kelas, prodi], 
+    (err, results) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).json({ message : 'Database error' });
+        }
+
+        res.status(201).json({ message: 'Mahasiswa berhasil ditambahkan' });
+    
+        }
+    );
+}); 
