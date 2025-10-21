@@ -1,7 +1,7 @@
 const express = require('express');
 let mysql = require('mysql2');
 const app = express();
-const PORT = 3306;
+const PORT = 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -18,7 +18,7 @@ const db = mysql.createConnection({
     user: 'root',
     password: 'irsyadicad123',
     database: 'biodata',
-    port: 3306
+    port: 3307
 });
 
 db.connect((err) => {
@@ -75,4 +75,15 @@ app.put('/api/mahasiswa/:id', (req, res) => {
             res.json({ message: 'Mahasiswa berhasil diperbarui' });
         }
     );
+});
+
+app.delete('/api/mahasiswa/:id', (req, res) => {
+    const userId = req.params.id;
+    db.query('DELETE FROM mahasiswa WHERE id = ?', [userId], (err, results) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).json({ message: 'Database error' });
+        }
+        res.json({ message: 'Mahasiswa berhasil dihapus' });
+    });
 });
